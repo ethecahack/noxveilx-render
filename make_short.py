@@ -18,6 +18,7 @@ make_short.py  —  عامل تركيب فيديوهات NoxveilX (يعمل عل
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -618,10 +619,164 @@ def run_worker(no_upload):
         sys.exit(1)
 
 
+# ------------------------- وضع "حزمة النشر" (بدون n8n) -------------------------
+# يكتب السيناريو بـ Gemini، يركّب الفيديو والصورة المصغرة، ويحطها كلها في GitHub Release
+# مع العنوان والوصف والهاشتاقات وموعد النشر، وفريز ينشرها بنفسه من يوتيوب.
+
+AR_DAYS = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر",
+             "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def _gh(method, path, **kw):
+    import requests
+    token = os.environ["GITHUB_TOKEN"]
+    url = path if path.startswith("http") else f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}{path}"
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    headers.update(kw.pop("headers", {}))
+    for attempt in range(4):
+        try:
+            r = requests.request(method, url, headers=headers, timeout=300, **kw)
+            if r.status_code < 500:
+                return r
+        except Exception as e:  # noqa
+            log(f"GitHub API: {e}")
+        time.sleep(15 * (attempt + 1))
+    raise StepError(f"GitHub API failed: {method} {path}")
+
+
+def _hashtags(desc):
+    tags = re.findall(r"#\w+", desc or "")
+    seen = []
+    for t in tags:
+        if t.lower() not in [x.lower() for x in seen]:
+            seen.append(t)
+    return " ".join(seen[:8]) or "#NoxveilX #Mystery #Curiosity #Facts"
+
+
+def publish_kit(script, final, extra, riyadh_now, fmt):
+    day = riyadh_now
+    when = f"{AR_DAYS[day.weekday()]} {day.day} {AR_MONTHS[day.month - 1]} {day.year}، الساعة 2:00 مساءً بتوقيت مكة"
+    kind = "شورت" if fmt == "short" else "فيديو طويل"
+    desc = extra.get("description", "")
+    body = f"""## {kind} اليوم جاهز للنشر
+
+**موعد النشر:** {when}
+
+**الملفات تحت:** `video.mp4` الفيديو، و`thumbnail.jpg` الصورة المصغرة.
+
+### العنوان
+```
+{script['title']}
+```
+
+### الوصف
+```
+{desc}
+```
+
+### الهاشتاقات
+```
+{_hashtags(desc)}
+```
+
+### الكلمات المفتاحية (Tags)
+```
+{script.get('tags', '')}
+```
+
+### إعدادات الرفع في يوتيوب
+- الجمهور: لا، غير موجّه للأطفال
+- الفئة: Education، واللغة: English
+- المحتوى المعدّل أو الاصطناعي: نعم
+- الصورة المصغرة: ارفع `thumbnail.jpg`
+"""
+    tag = f"{fmt}-{day.strftime('%Y-%m-%d')}"
+    r = _gh("POST", "/releases", json={"tag_name": tag, "name": f"{kind} {day.strftime('%Y-%m-%d')}: {script['title']}",
+                                       "body": body, "make_latest": "true"})
+    if r.status_code == 422:
+        old = _gh("GET", f"/releases/tags/{tag}").json()
+        if old.get("id"):
+            _gh("DELETE", f"/releases/{old['id']}")
+            _gh("DELETE", f"/git/refs/tags/{tag}")
+        r = _gh("POST", "/releases", json={"tag_name": tag, "name": f"{kind} {day.strftime('%Y-%m-%d')}: {script['title']}",
+                                           "body": body, "make_latest": "true"})
+    if r.status_code >= 300:
+        raise StepError(f"تعذّر إنشاء الحزمة: {r.status_code} {r.text[:300]}")
+    upload_url = r.json()["upload_url"].split("{")[0]
+    files = [("video.mp4", final, "video/mp4")]
+    if extra.get("thumbnail"):
+        files.append(("thumbnail.jpg", Path(extra["thumbnail"]), "image/jpeg"))
+    for name, path, ctype in files:
+        with open(path, "rb") as fh:
+            u = _gh("POST", f"{upload_url}?name={name}", data=fh, headers={"Content-Type": ctype})
+        if u.status_code >= 300:
+            raise StepError(f"تعذّر رفع {name}: {u.status_code} {u.text[:200]}")
+    log(f"الحزمة جاهزة: {r.json().get('html_url')}")
+    return tag
+
+
+def run_kit():
+    import generate
+    from datetime import timedelta
+    generate.set_logger(log)
+    riyadh = datetime.utcnow() + timedelta(hours=3)
+    wanted = [x for x in os.environ.get("FORMATS", "").split(",") if x]
+    if not wanted:
+        wanted = ["short"] + (["long"] if riyadh.weekday() in (0, 2, 4) else [])
+    hist_file = HERE / "history.json"
+    history = json.loads(hist_file.read_text(encoding="utf-8")) if hist_file.exists() else []
+    music = str(HERE / "assets" / "music.mp3")
+    failures = 0
+    for fmt in wanted:
+        tag = f"{fmt}-{riyadh.strftime('%Y-%m-%d')}"
+        if os.environ.get("FORCE") != "1" and _gh("GET", f"/releases/tags/{tag}").status_code == 200:
+            log(f"{fmt}: حزمة اليوم موجودة مسبقًا، تخطّي.")
+            continue
+        try:
+            log(f"===== حزمة {fmt} ليوم {riyadh.strftime('%Y-%m-%d')} =====")
+            sid = int(riyadh.strftime("%y%m%d")) * 10 + (1 if fmt == "short" else 2)
+            script = generate.make_script(fmt, [h["title"] for h in history], sid)
+            script["lang"] = "en"
+            log(f"السيناريو: {script['title']}")
+            workdir = HERE / "output" / fmt / f"{sid}-{datetime.now().strftime('%H%M%S')}"
+            workdir.mkdir(parents=True, exist_ok=True)
+            (workdir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
+            try:
+                final, extra = render(script, workdir, music)
+            except Exception as e1:  # noqa
+                log(f"المحاولة الأولى فشلت ({e1})، إعادة بعد دقيقة ...")
+                time.sleep(60)
+                workdir = Path(str(workdir) + "-r2")
+                workdir.mkdir(parents=True, exist_ok=True)
+                final, extra = render(script, workdir, music)
+            if fmt == "short" and not extra.get("thumbnail"):
+                try:
+                    sc = json.loads(script["scenes"])[0]
+                    extra["thumbnail"] = studio.make_thumbnail(
+                        sc.get("image_prompt", ""), script.get("thumbnail_text") or script["title"],
+                        sc.get("stock_query", ""), workdir, os.environ.get("THUMB_FONT") or bold_font_path(),
+                        W=1080, H=1920)
+                except Exception as e:  # noqa
+                    log(f"تعذّر تصميم الصورة المصغرة للشورت: {e}")
+            if os.environ.get("DRY_RUN") == "1":
+                log("وضع التجربة: ما انعملت حزمة.")
+                continue
+            publish_kit(script, final, extra, riyadh, fmt)
+            history.append({"date": riyadh.strftime("%Y-%m-%d"), "format": fmt, "title": script["title"]})
+            hist_file.write_text(json.dumps(history, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception as e:  # noqa
+            failures += 1
+            log(f"[خطأ] {fmt}: {e}")
+    if failures:
+        sys.exit(1)
+
+
 def main():
     global LOG_FILE
     ap = argparse.ArgumentParser()
     ap.add_argument("--n8n", action="store_true", help="سحب السيناريو من n8n والتركيب والرفع")
+    ap.add_argument("--kit", action="store_true", help="حزمة نشر يدوي بدون n8n")
     ap.add_argument("--no-upload", action="store_true", help="تركيب فقط بدون رفع (للاختبار)")
     args = ap.parse_args()
 
@@ -629,6 +784,8 @@ def main():
     LOG_FILE = HERE / "logs" / "worker.log"
     studio.set_logger(log)
     check_tools()
+    if args.kit:
+        return run_kit()
     if not args.n8n:
         die("شغّل السكربت مع --n8n (أو استخدم run_daily.bat / test_render.bat)")
     run_worker(args.no_upload or os.environ.get("DRY_RUN") == "1")

@@ -678,9 +678,14 @@ def make_thumbnail(prompt, text, query, workdir, bold_font=None, W=1280, H=720):
     # left-to-right dark gradient + vignette
     grad = Image.new("L", (W, H))
     gd = ImageDraw.Draw(grad)
-    for x in range(W):
-        a = int(max(0, 235 * (1 - x / (W * 0.78))))
-        gd.line([(x, 0), (x, H)], fill=a)
+    if H > W:
+        for yy in range(H):
+            a = int(max(0, 235 * (1 - yy / (H * 0.55))))
+            gd.line([(0, yy), (W, yy)], fill=a)
+    else:
+        for x in range(W):
+            a = int(max(0, 235 * (1 - x / (W * 0.78))))
+            gd.line([(x, 0), (x, H)], fill=a)
     black = Image.new("RGB", (W, H), (0, 0, 0))
     im = Image.composite(black, im, grad)
     vig = Image.new("L", (W, H), 0)
@@ -700,7 +705,7 @@ def make_thumbnail(prompt, text, query, workdir, bold_font=None, W=1280, H=720):
     for i, line in enumerate(lines):
         size = 160
         f = _font(size, bold_font)
-        while d.textlength(line, font=f) > W * 0.60 and size > 60:
+        while d.textlength(line, font=f) > W * (0.86 if H > W else 0.60) and size > 60:
             size -= 6
             f = _font(size, bold_font)
         top_off = d.textbbox((0, 0), line, font=f, stroke_width=10)[1]
@@ -711,6 +716,8 @@ def make_thumbnail(prompt, text, query, workdir, bold_font=None, W=1280, H=720):
     # red accent bar under the text + arrow pointing at the subject
     d.rectangle([60, y + 6, 60 + 220, y + 24], fill=(230, 20, 30))
     ax, ay = int(W * 0.50), int(min(y + 110, H * 0.82))
+    if H > W:  # vertical cover: no arrow, text sits on the dark top area
+        ax = -1000
     d.polygon([(ax, ay - 46), (ax + 120, ay), (ax, ay + 46)], fill=(230, 20, 30), outline=(0, 0, 0))
     d.rectangle([ax - 110, ay - 16, ax, ay + 16], fill=(230, 20, 30))
     # brand tag sized to its text

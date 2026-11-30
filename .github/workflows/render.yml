@@ -1,16 +1,12 @@
-name: NoxveilX - render & publish
+name: NoxveilX - publish kit
 
 on:
   schedule:
-    # Rendering runs ahead of time, several times a day. Publishing time does NOT depend on these runs:
-    # n8n uploads each video to YouTube as a scheduled video (publishAt), and YouTube itself
-    # releases it at the exact slot: shorts daily 2:00 PM Riyadh, long videos Mon/Wed/Fri 2:00 PM Riyadh.
-    - cron: "17 1 * * *"
-    - cron: "43 5 * * *"
-    - cron: "11 9 * * *"
-    - cron: "37 13 * * *"
-    - cron: "7 17 * * *"
-    - cron: "29 21 * * *"
+    # NoxveilX publish kit: the video, thumbnail, title, description and hashtags are prepared every morning
+    # and posted as a GitHub Release; Fareez uploads it himself at 2:00 PM Riyadh. The second time is a backup
+    # that does nothing if today's kit already exists.
+    - cron: "23 5 * * *"
+    - cron: "51 7 * * *"
   push:
     # committing a change to .github/run-now starts a run right away.
     # if that file contains the word "dry", the video is rendered but NOT published (kept as an artifact).
@@ -19,7 +15,7 @@ on:
     inputs:
       formats:
         description: "short,long | short | long"
-        default: "short,long"
+        default: ""
       dry_run:
         description: "1 = render only, do not publish"
         default: "0"
@@ -61,7 +57,7 @@ jobs:
         run: |
           DRY="${{ github.event.inputs.dry_run || '0' }}"
           if [ "${{ github.event_name }}" = "push" ] && grep -qi dry .github/run-now; then DRY=1; fi
-          FORMATS="${{ github.event.inputs.formats || 'short,long' }}"
+          FORMATS="${{ github.event.inputs.formats || '' }}"
           if [ "${{ github.event_name }}" = "push" ]; then
             if grep -qi "long-only" .github/run-now; then FORMATS=long; fi
             if grep -qi "short-only" .github/run-now; then FORMATS=short; fi
@@ -72,18 +68,22 @@ jobs:
           echo "FORMATS=$FORMATS" >> $GITHUB_ENV
           echo "dry=$DRY formats=$FORMATS"
 
-      - name: Render and publish
+      - name: Write, render and prepare the publish kit
         if: env.SKIP != '1'
         env:
-          NOXVEIL_TOKEN: ${{ secrets.NOXVEIL_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          N8N_BASE_URL: https://farizk16.app.n8n.cloud
-          LANGS: en
-          MAX_PER_FORMAT: "3"
           PYTHONUNBUFFERED: "1"
-        run: python make_short.py --n8n
+        run: python make_short.py --kit
+
+      - name: Save topic history
+        if: always() && env.DRY_RUN != '1'
+        run: |
+          git config user.name "noxveilx-bot"; git config user.email "bot@noxveilx.local"
+          if git diff --quiet history.json; then exit 0; fi
+          git add history.json && git commit -qm "kit history" && (git pull -q --rebase origin main || true) && git push -q origin HEAD:main || true
 
       - name: Keep log
         if: always()
