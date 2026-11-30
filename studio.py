@@ -695,8 +695,11 @@ def make_thumbnail(prompt, text, query, workdir, bold_font=None, W=1280, H=720):
     im = Image.composite(im, black, vig)
 
     d = ImageDraw.Draw(im)
-    words = (text or "").upper().split()[:4]
-    if len(words) >= 3:
+    words = (text or "").upper().split()[:7]
+    if len(words) >= 5:
+        k = (len(words) + 2) // 3
+        lines = [" ".join(words[i:i + k]) for i in range(0, len(words), k)]
+    elif len(words) >= 3:
         lines = [" ".join(words[:len(words) // 2]), " ".join(words[len(words) // 2:])]
     else:
         lines = [" ".join(words)] if words else []

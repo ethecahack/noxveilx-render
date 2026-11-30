@@ -122,12 +122,12 @@ def _short_prompt(avoid):
     return RULES + f"""
 Task: search Google for what people are curious about right now and pick ONE fresh topic that fits the channel.
 Do not repeat or closely resemble any of these past titles: {json.dumps(avoid[-60:])}
-Write a YouTube Short (45-58 seconds of narration, 120-150 words). End the narration with:
+Write a YouTube Short (45-58 seconds of narration, 125-150 words; count them). End the narration with:
 "Follow NoxveilX for a new question every day."
 Return ONLY JSON:
 {{"title": "...", "narration": "...",
   "scenes": [{{"caption": "3-5 words", "stock_query": "...", "image_prompt": "vertical cinematic shot of ..."}}],
-  "thumbnail_text": "2-4 punchy words", "description": "...", "tags": ["..."]}}
+  "thumbnail_text": "2-5 punchy words that make sense on their own", "description": "...", "tags": ["..."]}}
 Use 7-9 scenes in story order."""
 
 
@@ -138,7 +138,7 @@ verified material for an 8-10 minute video. Do not repeat or closely resemble th
 Write 5-7 sections; total narration 1100-1400 words. Section 1 opens with a hook and a promise; the last section
 gives the answer and ends with "Subscribe to NoxveilX for a new question every day."
 Return ONLY JSON:
-{{"title": "...", "thumbnail_text": "2-4 punchy words", "thumbnail_prompt": "wide dramatic image of ...",
+{{"title": "...", "thumbnail_text": "2-5 punchy words that make sense on their own", "thumbnail_prompt": "wide dramatic image of ...",
   "sections": [{{"heading": "short chapter name", "narration": "...",
                 "scenes": [{{"caption": "...", "stock_query": "...", "image_prompt": "wide cinematic shot of ..."}}]}}],
   "description": "...", "tags": ["..."]}}
@@ -181,12 +181,14 @@ def make_script(fmt, avoid, sid):
             if fmt == "short":
                 scenes = [s for s in (d.get("scenes") or []) if _ok_scene(s)][:10]
                 narration = _clean(d.get("narration"), 2000)
-                if len(scenes) < 4 or len(narration.split()) < 80:
+                if len(scenes) < 4 or len(narration.split()) < 105:
                     raise ValueError("script too thin")
                 if not re.search(r"follow", narration[-160:], re.I):
                     narration += " Follow NoxveilX for a new question every day."
-                if "#shorts" not in desc.lower():
+                if "#" not in desc:
                     desc += "\n\n#Shorts #NoxveilX #Mystery #Curiosity #Facts"
+                elif "#shorts" not in desc.lower():
+                    desc = desc.rstrip() + " #Shorts"
                 return {"id": sid, "format": "short", "title": _clean(d.get("title"), 95),
                         "narration": narration, "scenes": json.dumps(scenes, ensure_ascii=False),
                         "thumbnail_text": _clean(d.get("thumbnail_text") or draft.get("thumbnail_text"), 40),

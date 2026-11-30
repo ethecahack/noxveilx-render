@@ -772,6 +772,30 @@ def run_kit():
         sys.exit(1)
 
 
+def rethumb(tag, sec, text):
+    """Rebuilds a kit's thumbnail from a frame of its own video and replaces it in the release."""
+    import requests
+    rel = _gh("GET", f"/releases/tags/{tag}").json()
+    wd = HERE / "output" / "rethumb"
+    wd.mkdir(parents=True, exist_ok=True)
+    vid = next(a for a in rel["assets"] if a["name"] == "video.mp4")
+    r = _gh("GET", f"/releases/assets/{vid['id']}", headers={"Accept": "application/octet-stream"})
+    (wd / "video.mp4").write_bytes(r.content)
+    run(["ffmpeg", "-y", "-ss", str(sec), "-i", "video.mp4", "-frames:v", "1", "frame.jpg"], cwd=wd)
+    vertical = tag.startswith("short")
+    import shutil
+    studio.ai_image = lambda p, dst, w, h, **k: shutil.copy(wd / "frame.jpg", dst)
+    out = studio.make_thumbnail("", text, "", wd, os.environ.get("THUMB_FONT") or bold_font_path(),
+                                W=1080 if vertical else 1280, H=1920 if vertical else 720)
+    for a in rel["assets"]:
+        if a["name"] == "thumbnail.jpg":
+            _gh("DELETE", f"/releases/assets/{a['id']}")
+    up = rel["upload_url"].split("{")[0]
+    with open(out, "rb") as fh:
+        u = _gh("POST", f"{up}?name=thumbnail.jpg", data=fh, headers={"Content-Type": "image/jpeg"})
+    log(f"thumbnail replaced: {u.status_code}")
+
+
 def main():
     global LOG_FILE
     ap = argparse.ArgumentParser()
@@ -784,6 +808,9 @@ def main():
     LOG_FILE = HERE / "logs" / "worker.log"
     studio.set_logger(log)
     check_tools()
+    rt = (HERE / ".github" / "run-now").read_text(encoding="utf-8").split() if (HERE / ".github" / "run-now").exists() else []
+    if args.kit and rt[:1] == ["rethumb"] and os.environ.get("GITHUB_EVENT_NAME") == "push":
+        return rethumb(rt[1], float(rt[2]), " ".join(rt[3:]))
     if args.kit:
         return run_kit()
     if not args.n8n:
