@@ -781,7 +781,7 @@ def rethumb(tag, sec, text):
     vid = next(a for a in rel["assets"] if a["name"] == "video.mp4")
     r = _gh("GET", f"/releases/assets/{vid['id']}", headers={"Accept": "application/octet-stream"})
     (wd / "video.mp4").write_bytes(r.content)
-    run(["ffmpeg", "-y", "-ss", str(sec), "-i", "video.mp4", "-frames:v", "1", "frame.jpg"], cwd=wd)
+    run(["ffmpeg", "-y", "-ss", str(sec), "-i", "video.mp4", "-frames:v", "1", "-vf", "crop=iw:ih*0.66:0:0", "frame.jpg"], cwd=wd)  # above the burned-in captions
     vertical = tag.startswith("short")
     import shutil
     studio.ai_image = lambda p, dst, w, h, **k: shutil.copy(wd / "frame.jpg", dst)
