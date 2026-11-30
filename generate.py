@@ -70,7 +70,7 @@ def ask(prompt, search=True, temperature=0.8, tokens=8192):
             "generationConfig": {"temperature": temperature, "maxOutputTokens": tokens}}
     if search:
         body["tools"] = [{"google_search": {}}]
-    last = None
+    last, errs = None, []
     for model in MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={KEY}"
         for attempt in range(4):
@@ -82,7 +82,10 @@ def ask(prompt, search=True, temperature=0.8, tokens=8192):
                 last = f"{model}: {r.status_code} {r.text[:150]}"
                 break
             if r.status_code == 429 or r.status_code >= 500:
-                last = f"{model}: {r.status_code}"
+                last = f"{model}: {r.status_code} {r.text[:220]}"
+                errs.append(last)
+                if "PerDay" in r.text or "per day" in r.text.lower():
+                    break  # daily quota for this model is used up: try the next model
                 time.sleep(20 * (attempt + 1)); continue
             if r.status_code != 200:
                 last = f"{model}: {r.status_code} {r.text[:150]}"
@@ -93,6 +96,11 @@ def ask(prompt, search=True, temperature=0.8, tokens=8192):
                 return text
             last = f"{model}: empty answer"
             time.sleep(5)
+    for e in errs[-6:]:
+        _log("   " + e.replace("\n", " ")[:240])
+    if search:
+        _log("  Google Search grounding unavailable, retrying without it ...")
+        return ask(prompt, False, temperature, tokens)
     raise RuntimeError(f"Gemini unavailable ({last})")
 
 
