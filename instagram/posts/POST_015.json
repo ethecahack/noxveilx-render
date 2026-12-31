@@ -10,7 +10,7 @@
    "headline_gold": "قرى هجرها أهلها",
    "sub": "لماذا رحل الناس وبقيت بيوتهم واقفة؟",
    "label": "كاروسيل | اسحب للقراءة",
-   "q": "stone ruins dusk"
+   "q": "rough stone wall texture"
   },
   {
    "layout": "text",
@@ -52,14 +52,14 @@
    "icon": "route",
    "headline": "لماذا رحلوا؟",
    "text": "لا يتفق الباحثون على سبب واحد. يذكر بعضهم تغيّر **طرق التجارة**، ويذكر آخرون سكانًا كثروا وموارد لم تكفِهم. وبحلول القرن **العاشر** خلت القرى.",
-   "q": "empty stone path"
+   "q": "dirt path field dusk"
   },
   {
    "layout": "text",
    "icon": "history",
    "headline": "ولماذا بقيت؟",
    "text": "بقيت المنطقة نحو **ألف عام** بلا سكان تقريبًا، ولم تُنقل حجارتها إلى مبانٍ أخرى. هكذا ظلّت البيوت والكنائس والصهاريج في أماكنها.",
-   "q": "old stone doorway"
+   "q": "limestone blocks texture"
   },
   {
    "layout": "close",

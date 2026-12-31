@@ -245,7 +245,7 @@ body{{font-family:'FK Arabic',sans-serif;color:{CREAM};direction:rtl;-webkit-fon
 .div i{{display:block;height:1px;background:linear-gradient(90deg,transparent,{GOLD_DEEP},transparent)}}
 .div b{{font-size:15px;line-height:1;color:{GOLD_LIGHT};font-weight:400}}
 .h1{{font-weight:800;color:{CREAM};text-align:center;line-height:1.25;text-shadow:0 3px 18px rgba(0,0,0,.65)}}
-.h2{{font-weight:900;text-align:center;line-height:1.3;
+.h2{{font-weight:900;text-align:center;line-height:1.3;padding:.12em .1em .26em;margin-bottom:-.24em;
   background:linear-gradient(180deg,{GOLD_LIGHT} 0%,{GOLD} 55%,{GOLD_DEEP} 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 3px 12px rgba(0,0,0,.7))}}
 .sub{{color:{CREAM};text-align:center;font-weight:400;opacity:.92;line-height:1.6}}

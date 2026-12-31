@@ -25,14 +25,14 @@
    "stat": "102",
    "stat_label": "مترًا عرض المسرح تقريبًا",
    "text": "بُني من البازلت الأسود، ويُرجَّح أن العمل فيه بدأ في عهد الإمبراطور **تراجان**.",
-   "q": "roman stone columns night"
+   "q": "weathered stone texture"
   },
   {
    "layout": "text",
    "icon": "castle",
    "headline": "ثم صار قلعة",
    "text": "أحاط الأيوبيون المسرح بحصن كامل. وبين عامي **1202** و**1218** ارتفعت حوله ثمانية أبراج ضخمة في عهد الملك العادل، لتحرس الطريق إلى دمشق.",
-   "q": "fortress stone wall"
+   "q": "stone blocks wall texture"
   },
   {
    "layout": "text",
