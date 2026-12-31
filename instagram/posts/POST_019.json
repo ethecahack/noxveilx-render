@@ -1,0 +1,71 @@
+{
+ "post_number": 19,
+ "type": "carousel",
+ "lang": "ar",
+ "title": "الحِجر: مدينة الأنباط في العُلا",
+ "slides": [
+  {
+   "layout": "cover",
+   "headline": "الحِجر",
+   "headline_gold": "مدينة الأنباط في العُلا",
+   "sub": "من كان يملك هذه المقابر؟ الجواب منقوش على واجهاتها.",
+   "label": "كاروسيل | اسحب للقراءة",
+   "q": "sandstone cliff desert dusk"
+  },
+  {
+   "layout": "text",
+   "headline": "مقابر في الصخر",
+   "stat": "111",
+   "stat_label": "مقبرة ضخمة في الموقع",
+   "text": "منها **94** بواجهات مزخرفة نحتها الأنباط. والحِجر أول موقع سعودي على قائمة التراث العالمي، منذ عام **2008**.",
+   "q": "sandstone texture dark"
+  },
+  {
+   "layout": "text",
+   "icon": "scroll-text",
+   "headline": "عقود على الصخر",
+   "text": "على نحو ثلث المقابر المزخرفة نقش نبطي قانوني يذكر اسم المالك واسم النحّات والتاريخ. والمؤرَّخ منها يقع بين عامي **1** و**75** م.",
+   "q": "rock carving texture"
+  },
+  {
+   "layout": "text",
+   "icon": "mountain",
+   "headline": "قصر الفريد",
+   "text": "أشهر مقابر الموقع، منحوتة في صخرة منفردة، وواجهتها لم تكتمل. وتدل المقابر على أن النحت كان يبدأ من **الأعلى** إلى **الأسفل**.",
+   "q": "lonely rock desert night"
+  },
+  {
+   "layout": "text",
+   "icon": "droplets",
+   "headline": "الماء أولًا",
+   "stat": "130",
+   "stat_label": "بئرًا وأكثر",
+   "text": "كانت الآبار تسقي البلدة والواحة. وفي عام **106 م** ضمّ الإمبراطور تراجان مملكة الأنباط إلى روما.",
+   "q": "desert oasis palm dark"
+  },
+  {
+   "layout": "close",
+   "headline": "واجهة لم تكتمل",
+   "headline_gold": "وحكت كيف نُحت الباقي",
+   "quote": "العمل الناقص يحكي أحيانًا أكثر من المكتمل.",
+   "sub": "الحِجر (مدائن صالح)، العُلا، السعودية",
+   "q": "starry sky desert"
+  }
+ ],
+ "caption": "في العُلا مقبرة نبطية ضخمة لم تكتمل واجهتها، تُعرف اليوم بقصر الفريد.\n\nهي واحدة من 111 مقبرة كبيرة في الحِجر، منها 94 بواجهات مزخرفة. وعلى نحو ثلث المزخرفة نقوش تذكر المالك والنحّات والتاريخ، كأنها عقود ملكية مكتوبة على الصخر.\n\nوالمفارقة أن الواجهة الناقصة تساعدنا على فهم المكتملة: كان النحت يبدأ من الأعلى إلى الأسفل.\n\n📤 أرسله إلى من زار العُلا.",
+ "hashtags": "#العلا #الحجر #الأنباط #Hegra #FarizKanaan",
+ "sources": [
+  {
+   "title": "UNESCO: Hegra Archaeological Site",
+   "url": "https://whc.unesco.org/en/list/1293"
+  },
+  {
+   "title": "وزارة الثقافة الفرنسية: Hegra",
+   "url": "https://archeologie.culture.gouv.fr/en/hegra"
+  },
+  {
+   "title": "Atlas Obscura: The Lonely Castle",
+   "url": "https://www.atlasobscura.com/places/the-lonely-castle"
+  }
+ ]
+}

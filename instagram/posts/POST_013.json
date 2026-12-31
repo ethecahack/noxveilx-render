@@ -1,0 +1,69 @@
+{
+ "post_number": 13,
+ "type": "carousel",
+ "lang": "ar",
+ "title": "بصرى: مسرح داخل قلعة",
+ "slides": [
+  {
+   "layout": "cover",
+   "headline": "بصرى",
+   "headline_gold": "مسرح داخل قلعة",
+   "sub": "كيف ساعد حصن أيوبي على بقاء مسرح روماني؟",
+   "label": "كاروسيل | اسحب للقراءة",
+   "q": "ancient theatre stone steps dark"
+  },
+  {
+   "layout": "text",
+   "icon": "landmark",
+   "headline": "عاصمة من حجر أسود",
+   "text": "في جنوب سوريا، على هضبة بازلتية، قامت **بصرى**. كانت مدينة نبطية، ثم صارت عاصمة الولاية العربية الرومانية بعد أن ضمّتها روما عام **106 م**.",
+   "q": "black basalt rock texture"
+  },
+  {
+   "layout": "text",
+   "headline": "مسرح من القرن الثاني",
+   "stat": "102",
+   "stat_label": "مترًا عرض المسرح تقريبًا",
+   "text": "بُني من البازلت الأسود، ويُرجَّح أن العمل فيه بدأ في عهد الإمبراطور **تراجان**.",
+   "q": "roman stone columns night"
+  },
+  {
+   "layout": "text",
+   "icon": "castle",
+   "headline": "ثم صار قلعة",
+   "text": "أحاط الأيوبيون المسرح بحصن كامل. وبين عامي **1202** و**1218** ارتفعت حوله ثمانية أبراج ضخمة في عهد الملك العادل، لتحرس الطريق إلى دمشق.",
+   "q": "fortress stone wall"
+  },
+  {
+   "layout": "text",
+   "icon": "hourglass",
+   "headline": "رمل يغطي المقاعد",
+   "text": "تراكمت داخل المسرح كميات كبيرة من الرمل، وربما ساعدت على حماية ما تحتها. ثم أُزيل الرمل ورُمّم المسرح بين عامي **1947** و**1970**.",
+   "q": "sand texture dark"
+  },
+  {
+   "layout": "close",
+   "headline": "الحصن الذي أخفاه",
+   "headline_gold": "ساعد على بقائه",
+   "quote": "أحيانًا ينجو المكان لأن أحدًا وجد له وظيفة جديدة.",
+   "sub": "بصرى على قائمة التراث العالمي منذ عام 1980",
+   "q": "stone arch light"
+  }
+ ],
+ "caption": "في بصرى جنوب سوريا يقف مسرح روماني كامل داخل قلعة أيوبية.\n\nيعود المسرح إلى القرن الثاني الميلادي. وبعد نحو ألف عام احتاج الأيوبيون إلى حصن يحرس الطريق إلى دمشق، فأحاطوا المسرح بثمانية أبراج ضخمة بين عامي 1202 و1218.\n\nوالمفارقة أن الحصن الذي أخفى المسرح هو نفسه الذي ساعد على بقائه.\n\n📌 احفظ المنشور لتعود إليه.",
+ "hashtags": "#بصرى #آثار_سوريا #تاريخ_سوريا #Bosra #FarizKanaan",
+ "sources": [
+  {
+   "title": "UNESCO: Ancient City of Bosra",
+   "url": "https://whc.unesco.org/en/list/22"
+  },
+  {
+   "title": "وزارة الثقافة الفرنسية: Bosra",
+   "url": "https://archeologie.culture.gouv.fr/en/bosra"
+  },
+  {
+   "title": "Wikipedia: Roman Theatre at Bosra",
+   "url": "https://en.wikipedia.org/wiki/Roman_Theatre_at_Bosra"
+  }
+ ]
+}

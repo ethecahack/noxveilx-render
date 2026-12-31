@@ -1,0 +1,51 @@
+{
+ "post_number": 16,
+ "type": "static",
+ "lang": "ar",
+ "title": "نواعير حماة: نهر يرفع ماءه",
+ "slides": [
+  {
+   "layout": "list",
+   "headline": "نواعير حماة",
+   "headline_gold": "نهر يرفع ماءه بنفسه",
+   "rows": [
+    {
+     "k": "469",
+     "v": "ناعورة مصوّرة في فسيفساء من أفاميا"
+    },
+    {
+     "k": "1361",
+     "v": "بناء المحمدية، أكبر نواعير المدينة",
+     "note": "قطرها نحو 21 مترًا"
+    },
+    {
+     "k": "1453",
+     "v": "تاريخ ناعورة المأمورية"
+    },
+    {
+     "k": "17",
+     "v": "ناعورة بقيت في المدينة",
+     "note": "وكانت أكثر من 50 نحو عام 1900"
+    }
+   ],
+   "note": "تيار العاصي يدير العجلة التي ترفع الماء.",
+   "q": "dark water wood"
+  }
+ ],
+ "caption": "في عام 1361 بُنيت في حماة ناعورة المحمدية، وقطرها نحو 21 مترًا.\n\nلا تحتاج إلى محرك. تيار نهر العاصي يدير العجلة، فتغرف صناديقها الخشبية الماء وتفرغه في قناة أعلى من النهر، ومنها كان يصل إلى المساجد والبيوت والبساتين. والفكرة أقدم من المحمدية بقرون، إذ تظهر ناعورة في فسيفساء من أفاميا تعود إلى عام 469.\n\nوالمفارقة أن النهر الذي يجري أسفل المدينة هو من كان يرفع الماء إليها.\n\n💬 هل سمعت صوت النواعير من قبل؟",
+ "hashtags": "#نواعير_حماة #حماة #نهر_العاصي #تاريخ_سوريا #FarizKanaan",
+ "sources": [
+  {
+   "title": "UNESCO, القائمة التمهيدية: Norias de Hama",
+   "url": "https://whc.unesco.org/en/tentativelists/1291/"
+  },
+  {
+   "title": "المتحف الوطني الدنماركي: The water wheels of Hama",
+   "url": "https://en.natmus.dk/historical-knowledge/historical-knowledge-the-world/the-lands-of-the-mediterranean/the-far-east/digital-hama-a-window-on-syrias-past/the-water-wheels-of-hama/"
+  },
+  {
+   "title": "ASME: Noria al-Muhammadiyya",
+   "url": "https://www.asme.org/about-asme/engineering-history/landmarks/241-noria-al-muhammadiyya"
+  }
+ ]
+}

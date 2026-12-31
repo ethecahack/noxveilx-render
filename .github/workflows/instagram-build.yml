@@ -1,0 +1,44 @@
+# Designs the Instagram posts in instagram/posts and stores the pictures in the instagram-media branch.
+# It never publishes anything and has no access to the Instagram token.
+name: FARIZ KANAAN - design Instagram posts
+on:
+  push:
+    paths: ["instagram/posts/**"]
+permissions:
+  contents: write
+concurrency: { group: instagram-build, cancel-in-progress: false }
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q edge-tts requests playwright
+          python -m playwright install --with-deps chromium > /dev/null
+      - name: Design the posts that changed
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          BEFORE: ${{ github.event.before }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          files=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- instagram/posts 2>/dev/null || ls instagram/posts/*.json)
+          [ -z "$files" ] && files=$(ls instagram/posts/*.json)
+          python fariz/render.py $files --out "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/log.txt"
+          rm -rf "$RUNNER_TEMP/out/_bg_cache"
+      - name: Store the pictures
+        run: |
+          git config user.name "fariz-bot"; git config user.email "bot@fariz.local"
+          if git ls-remote --exit-code origin instagram-media > /dev/null; then
+            git fetch -q origin instagram-media && git worktree add -q -B instagram-media /tmp/media FETCH_HEAD
+          else
+            git worktree add -q --orphan -b instagram-media /tmp/media
+          fi
+          cd /tmp/media
+          for d in "$RUNNER_TEMP"/out/POST_*; do rm -rf "$(basename "$d")"; cp -r "$d" .; done
+          cp "$RUNNER_TEMP/log.txt" design_log.txt
+          git add -A && git commit -qm "pictures ${{ github.run_id }}" && git push -q origin instagram-media

@@ -1,0 +1,89 @@
+{
+ "post_number": 15,
+ "type": "carousel",
+ "lang": "ar",
+ "title": "المدن المنسية: قرى هجرها أهلها",
+ "slides": [
+  {
+   "layout": "cover",
+   "headline": "المدن المنسية",
+   "headline_gold": "قرى هجرها أهلها",
+   "sub": "لماذا رحل الناس وبقيت بيوتهم واقفة؟",
+   "label": "كاروسيل | اسحب للقراءة",
+   "q": "stone ruins dusk"
+  },
+  {
+   "layout": "text",
+   "headline": "بين حلب وإدلب",
+   "stat": "700",
+   "stat_label": "موقع تقريبًا",
+   "text": "على هضبة من الحجر الجيري في شمال غرب سوريا بُنيت مئات القرى، معظمها بين القرنين **الأول** و**السابع** الميلاديين.",
+   "q": "limestone hills dusk"
+  },
+  {
+   "layout": "points",
+   "headline": "كيف عاش أهلها؟",
+   "points": [
+    {
+     "icon": "trees",
+     "title": "الزيتون",
+     "text": "أنتجوا الزيت وباعوه في الأسواق."
+    },
+    {
+     "icon": "sprout",
+     "title": "الزراعة",
+     "text": "زرعوا الفاكهة وربّوا الماشية."
+    },
+    {
+     "icon": "building",
+     "title": "الحجر",
+     "text": "عمل بعضهم في المقالع والبناء."
+    },
+    {
+     "icon": "droplets",
+     "title": "الماء",
+     "text": "بنوا صهاريج لخزنه قرب البيوت."
+    }
+   ],
+   "q": "olive tree dark"
+  },
+  {
+   "layout": "text",
+   "icon": "route",
+   "headline": "لماذا رحلوا؟",
+   "text": "لا يتفق الباحثون على سبب واحد. يذكر بعضهم تغيّر **طرق التجارة**، ويذكر آخرون سكانًا كثروا وموارد لم تكفِهم. وبحلول القرن **العاشر** خلت القرى.",
+   "q": "empty stone path"
+  },
+  {
+   "layout": "text",
+   "icon": "history",
+   "headline": "ولماذا بقيت؟",
+   "text": "بقيت المنطقة نحو **ألف عام** بلا سكان تقريبًا، ولم تُنقل حجارتها إلى مبانٍ أخرى. هكذا ظلّت البيوت والكنائس والصهاريج في أماكنها.",
+   "q": "old stone doorway"
+  },
+  {
+   "layout": "close",
+   "headline": "الرحيل الذي أفرغها",
+   "headline_gold": "هو الذي حفظها",
+   "quote": "غياب الناس حفظ ما بنوه.",
+   "sub": "نحو 40 قرية منها على قائمة التراث العالمي منذ عام 2011",
+   "q": "starry sky ruins"
+  }
+ ],
+ "caption": "بين حلب وإدلب قرى حجرية هجرها أهلها قبل نحو ألف عام، وما زالت بيوت منها واقفة.\n\nعددها نحو 700 موقع، بُني معظمها بين القرنين الأول والسابع الميلاديين. عاش أهلها من الزيتون والزراعة وقطع الحجارة، ثم نزلوا تدريجيًا إلى السهول حتى خلت القرى بحلول القرن العاشر.\n\nوالمفارقة أن الرحيل الذي أفرغها هو الذي حفظها.\n\n📤 أرسلها إلى صديق من حلب أو إدلب.",
+ "hashtags": "#المدن_المنسية #إدلب #حلب #تاريخ_سوريا #FarizKanaan",
+ "sources": [
+  {
+   "title": "UNESCO: Ancient Villages of Northern Syria",
+   "url": "https://whc.unesco.org/en/list/1348"
+  },
+  {
+   "title": "Maison de l'Orient: البعثة الأثرية في سوريا",
+   "url": "https://www.mom.fr/unite-de-service-et-de-recherche/techniques-archeologiques/mission-archeologique-en-syrie-version-anglaise"
+  },
+  {
+   "title": "Wikipedia: Dead Cities",
+   "url": "https://en.wikipedia.org/wiki/Dead_Cities"
+  }
+ ]
+}

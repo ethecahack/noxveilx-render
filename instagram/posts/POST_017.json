@@ -1,0 +1,82 @@
+{
+ "post_number": 17,
+ "type": "carousel",
+ "lang": "ar",
+ "title": "الآرامية: لغة خرجت من سوريا",
+ "slides": [
+  {
+   "layout": "cover",
+   "headline": "الآرامية",
+   "headline_gold": "لغة خرجت من سوريا",
+   "sub": "كيف صارت لغة إمبراطوريات لم يحكمها أهلها؟",
+   "label": "كاروسيل | اسحب للقراءة",
+   "q": "ancient stone inscription"
+  },
+  {
+   "layout": "text",
+   "icon": "tent",
+   "headline": "البداية",
+   "text": "الآرامية لغة **الآراميين**، وهم قبائل ودويلات عاشت في سوريا في **العصر الحديدي**.",
+   "q": "desert night dunes"
+  },
+  {
+   "layout": "list",
+   "headline": "لغة الدواوين",
+   "rows": [
+    {
+     "k": "آشور",
+     "v": "لغة الديوان",
+     "note": "حتى سقوط الدولة عام 612 ق.م"
+    },
+    {
+     "k": "فارس",
+     "v": "لغة إدارة الدولة الأخمينية",
+     "note": "نحو 550 إلى 330 ق.م"
+    },
+    {
+     "k": "الانتشار",
+     "v": "نصوص من مصر إلى الهند"
+    }
+   ],
+   "q": "old parchment dark"
+  },
+  {
+   "layout": "text",
+   "icon": "pen-tool",
+   "headline": "خط ولدت منه خطوط",
+   "text": "من الخط الآرامي خرج الخط **العبري** المربّع والخط **النبطي**. ومن النبطي تطوّر **الخط العربي** الذي تقرأ به هذه الجملة.",
+   "q": "ink pen paper dark"
+  },
+  {
+   "layout": "text",
+   "icon": "mic",
+   "headline": "ما زالت تُنطق",
+   "text": "في **معلولا** و**جبعدين** و**بخعة** بقيت الآرامية الغربية حيّة. ويقدّر اللغوي فيرنر أرنولد عدد متحدثيها بين **5000** و**7000** في العالم.",
+   "q": "mountain village night"
+  },
+  {
+   "layout": "close",
+   "headline": "لم يملك أهلها إمبراطورية",
+   "headline_gold": "وأدارت لغتهم اثنتين",
+   "quote": "الخط الذي تقرأ به الآن يحمل أثرًا منها.",
+   "sub": "محطات من تاريخ سوريا",
+   "q": "old books candle"
+  }
+ ],
+ "caption": "في ثلاث قرى جبلية قرب دمشق ما زال الناس يتحدثون الآرامية.\n\nخرجت هذه اللغة من سوريا في العصر الحديدي، ثم صارت لغة الدواوين عند الآشوريين والفرس. ومن خطها تطوّر الخط النبطي، ومن النبطي الخط العربي.\n\nوالمفارقة أن أهلها لم يملكوا إمبراطورية، ولغتهم أدارت إمبراطوريتين.\n\n📌 احفظ المنشور لتعود إليه.",
+ "hashtags": "#الآرامية #معلولا #الخط_العربي #تاريخ_سوريا #FarizKanaan",
+ "sources": [
+  {
+   "title": "Livius: Aramaic",
+   "url": "https://www.livius.org/articles/misc/aramaic"
+  },
+  {
+   "title": "Al Jazeera: The language of Jesus, on the lips of Syria's children",
+   "url": "https://www.aljazeera.com/features/longform/2026/12/25/the-language-of-jesus-on-the-lips-of-syrias-children"
+  },
+  {
+   "title": "Wikipedia: Aramaic alphabet",
+   "url": "https://en.wikipedia.org/wiki/Aramaic_alphabet"
+  }
+ ]
+}

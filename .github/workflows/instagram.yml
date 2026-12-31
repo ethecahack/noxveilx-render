@@ -1,0 +1,46 @@
+# Publishes one approved post a day to @fariz.kanaan. Nothing goes out until the switch is turned on.
+# On a phone: Actions > this workflow > Run workflow > off   stops it.
+name: FARIZ KANAAN - Instagram
+on:
+  schedule:            # GitHub starts these 5 to 7 hours late, so the job comes early and waits for 9 PM Riyadh
+    - cron: "37 6 * * *"
+    - cron: "11 8 * * *"
+    - cron: "43 10 * * *"
+    - cron: "7 13 * * *"
+    - cron: "31 15 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = فحص بدون نشر | on = تشغيل | off = إيقاف"
+        type: choice
+        options: [check, "on", "off"]
+        default: check
+  push:
+    paths: ["instagram/**", ".github/workflows/instagram.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s instagram -v
+  instagram:
+    if: github.event_name != 'push' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write     # the state branch
+      issues: write       # the alert when it stops
+    concurrency:          # the switch never waits behind a job that is waiting for 9 PM
+      group: instagram-${{ github.event_name == 'schedule' && 'post' || 'switch' }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 instagram/publish.py "${{ inputs.mode || 'run' }}"
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: "1"
