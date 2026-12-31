@@ -4,7 +4,7 @@
 الأوضاع: run (المجدول) | check (فحص بدون نشر) | on (تشغيل) | off (إيقاف)
 
 قواعد لا تُكسر:
-- الحساب المحدد في config.json فقط، وأي حساب آخر يوقف كل شيء.
+- الحساب المحدد في account.json فقط، وأي حساب آخر يوقف كل شيء.
 - لا يُنشر إلا ما عليه approved: true، وبنفس الصور المعتمدة (تُقارن البصمة sha256).
 - كل محاولة تُسجَّل قبل النشر. إذا انقطعت، لا تُعاد حتى يُعرف هل نزل المنشور أم لا.
 - أي فشل يوقف النشر كله ويفتح تنبيهًا واحدًا، ولا يعيد المحاولة لوحده.
@@ -470,7 +470,7 @@ class Publisher:
 
 
 def main(mode):
-    cfg = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
+    cfg = json.loads((HERE / "account.json").read_text(encoding="utf-8"))
     queue = json.loads((HERE / "queue.json").read_text(encoding="utf-8"))
     clock = Clock()
     ig = Instagram(os.environ.get("IG_ACCESS_TOKEN", "").strip(), cfg["api_version"], clock)

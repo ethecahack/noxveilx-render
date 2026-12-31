@@ -1,0 +1,11 @@
+{
+ "account": "fariz.kanaan",
+ "repo": "ethecahack/noxveilx-render",
+ "api_version": "v27.0",
+ "post_time": "21:00",
+ "utc_offset_hours": 3,
+ "max_wait_minutes": 300,
+ "max_late_minutes": 150,
+ "low_queue": 2,
+ "token_warn_days": 10
+}

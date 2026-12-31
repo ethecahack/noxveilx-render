@@ -175,7 +175,7 @@ class Base(unittest.TestCase):
         for q in self.queue:
             for m in q["media"]:
                 self.w.files.setdefault(m["file"], JPG)
-        cfg = {**json.loads((HERE / "config.json").read_text(encoding="utf-8"))}
+        cfg = {**json.loads((HERE / "account.json").read_text(encoding="utf-8"))}
         ig = P.Instagram(token, cfg["api_version"], self.clock, self.url + "/ig", self.url + "/fb")
         gh = P.GitHub("someone/repo", "gh", api=self.url + "/gh")
         return P.Publisher(cfg, self.queue, ig, gh, self.clock, self.log.append)
