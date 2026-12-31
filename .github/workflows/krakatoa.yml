@@ -1,0 +1,41 @@
+name: Krakatoa short (private draft)
+on:
+  push:
+    branches: [krakatoa-short]
+    paths: ["krakatoa/**", ".github/workflows/krakatoa.yml"]
+permissions:
+  contents: write
+concurrency: { group: krakatoa, cancel-in-progress: true }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q edge-tts numpy pillow opencv-python-headless fonttools brotli
+      - name: Assets (public domain / CC0 / NASA)
+        run: |
+          set -e
+          mkdir -p a f nm && cd nm
+          for p in anton barlow-condensed; do npm pack @fontsource/$p > /dev/null 2>&1; mkdir -p $p; tar xzf fontsource-$p-*.tgz -C $p --strip-components=1; done
+          npm pack world-atlas@2.0.2 > /dev/null 2>&1; tar xzf world-atlas-2.0.2.tgz; cp package/land-50m.json ../a/; cd ..
+          python krakatoa/fonts.py nm f
+          get() { curl -fsSL --retry 4 --retry-delay 5 -A "noxveilx-render/1.0 (video renderer)" -o "a/$1" "$2"; ls -la "a/$1"; }
+          C=https://commons.wikimedia.org/wiki/Special:FilePath
+          get litho.jpg "$C/Krakatoa_eruption_lithograph.jpg"
+          get maps.jpg "$C/PSM_V25_D379_Krakatoa_before_after_eruption_in_august_1883.jpg"
+          get barograph.jpg "$C/Barograph_-_Museum_of_Science_and_Industry_%28Chicago%29_-_DSC06383.JPG"
+          get sea.ogv "$C/Ocean_surface_waves_02.ogv"
+          get kanlaon.webm "$C/Kanlaon_Volcano%2C_Negros_Island%2C_Philippines_Explosion_-_2025-04-08.webm"
+          get tonga.mp4 "https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a031200/a031277/hunga_tonga_btemp_diff_g17_b08_1080p15.mp4"
+      - name: Render
+        run: python krakatoa/render.py a f out
+      - name: Private draft release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "krakatoa-draft-${{ github.run_number }}" --draft --target krakatoa-short --title "Krakatoa short, review copy ${{ github.run_number }}" --notes "Review copy. Not published." out/krakatoa.mp4 out/cover.jpg out/timing.json
