@@ -3,6 +3,7 @@
 name: FARIZ KANAAN - design Instagram posts
 on:
   push:
+    branches-ignore: [main]      # a merge must not redesign pictures that were already approved
     paths: ["instagram/posts/**"]
 permissions:
   contents: write
