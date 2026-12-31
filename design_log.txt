@@ -1,0 +1,61 @@
+POST 013 [carousel] بصرى: مسرح داخل قلعة
+  bg: pexels-38515877 (ancient theatre stone steps dark)
+  slide 1/6 -> slide_01.jpg
+  bg: pexels-17072768 (black basalt rock texture)
+  slide 2/6 -> slide_02.jpg
+  bg: pexels-39487883 (roman stone columns night)
+  slide 3/6 -> slide_03.jpg
+  bg: pexels-38813925 (fortress stone wall)
+  slide 4/6 -> slide_04.jpg
+  bg: pexels-5506215 (sand texture dark)
+  slide 5/6 -> slide_05.jpg
+  bg: pexels-20051600 (stone arch light)
+  slide 6/6 -> slide_06.jpg
+POST 014 [static] فيليب العربي: من شهبا إلى عرش روما
+  bg: pexels-29399429 (roman marble dark)
+  slide 1/1 -> slide_01.jpg
+POST 015 [carousel] المدن المنسية: قرى هجرها أهلها
+  bg: pexels-33852045 (stone ruins dusk)
+  slide 1/6 -> slide_01.jpg
+  bg: pexels-16448010 (limestone hills dusk)
+  slide 2/6 -> slide_02.jpg
+  bg: pexels-33741015 (olive tree dark)
+  slide 3/6 -> slide_03.jpg
+  bg: pexels-41543179 (empty stone path)
+  slide 4/6 -> slide_04.jpg
+  bg: pexels-38478837 (old stone doorway)
+  slide 5/6 -> slide_05.jpg
+  bg: pexels-10157740 (starry sky ruins)
+  slide 6/6 -> slide_06.jpg
+POST 016 [static] نواعير حماة: نهر يرفع ماءه
+  bg: pexels-4487522 (dark water wood)
+  slide 1/1 -> slide_01.jpg
+POST 017 [carousel] الآرامية: لغة خرجت من سوريا
+  bg: pexels-27951793 (ancient stone inscription)
+  slide 1/6 -> slide_01.jpg
+  bg: pexels-39709011 (desert night dunes)
+  slide 2/6 -> slide_02.jpg
+  bg: pexels-11255523 (old parchment dark)
+  slide 3/6 -> slide_03.jpg
+  bg: pexels-39964693 (ink pen paper dark)
+  slide 4/6 -> slide_04.jpg
+  bg: pexels-6649453 (mountain village night)
+  slide 5/6 -> slide_05.jpg
+  bg: pexels-3187013 (old books candle)
+  slide 6/6 -> slide_06.jpg
+POST 018 [static] الوردة الشامية: حرفة قرية المراح
+  bg: pexels-32105918 (dark red rose petals)
+  slide 1/1 -> slide_01.jpg
+POST 019 [carousel] الحِجر: مدينة الأنباط في العُلا
+  bg: pexels-30752552 (sandstone cliff desert dusk)
+  slide 1/6 -> slide_01.jpg
+  bg: pexels-11285435 (sandstone texture dark)
+  slide 2/6 -> slide_02.jpg
+  bg: pexels-11255411 (rock carving texture)
+  slide 3/6 -> slide_03.jpg
+  bg: pexels-41243435 (lonely rock desert night)
+  slide 4/6 -> slide_04.jpg
+  bg: pexels-12572778 (desert oasis palm dark)
+  slide 5/6 -> slide_05.jpg
+  bg: pexels-39922637 (starry sky desert)
+  slide 6/6 -> slide_06.jpg
