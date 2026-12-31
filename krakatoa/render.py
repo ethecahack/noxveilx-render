@@ -50,6 +50,19 @@ async def speak(text, dst):
 def pcm(path):
     return np.frombuffer(sh("ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", SR, "-"), np.float32)
 
+def align(wb, toks):
+    """Give every written token its spoken span; numbers count for more because they take longer to say."""
+    key = lambda w: "".join(c for c in w.lower() if c.isalnum())
+    wt, left = [], list(toks)
+    for a, b, w in wb:
+        grp, want = [], len(key(w)); 
+        while want > 0: tk = left.pop(0); grp.append(tk); want -= len(key(tk))
+        assert want == 0, (w, grp)
+        size = [sum(3.2 if c.isdigit() else 1 for c in key(g)) for g in grp]; c = 0
+        for z in size: wt.append((a + (b - a) * c / sum(size), a + (b - a) * (c + z) / sum(size))); c += z
+    assert not left and len(wt) == len(toks), left
+    return wt
+
 def voice():
     lead, t, seg, parts = .12, .12, {}, []
     for k, text, gap in LINES:
@@ -70,15 +83,7 @@ def voice():
             s, e = max(idx[0] - int(.03 * SR), 0), min(idx[-1] + int(.09 * SR), len(x))
             x = x[s:e].copy(); off = s / SR
             n = min(240, len(x)); x[:n] *= np.linspace(0, 1, n); m = min(1200, len(x)); x[-m:] *= np.linspace(1, 0, m)
-            # align spoken boundaries to written tokens by character progress
-            tot = sum(len(w[2]) for w in wb); cum, bounds = 0, []
-            for a, b, w in wb: bounds.append((cum / tot, (cum + len(w)) / tot, a - off, b - off)); cum += len(w)
-            if len(wb) == len(toks): wt = [(b[2], b[3]) for b in bounds]
-            else:
-                print("token mismatch", k, [w[2] for w in wb]); ct = sum(map(len, toks)); c0 = 0; wt = []
-                for tk in toks:
-                    p = (c0 + .5) / ct; c0 += len(tk)
-                    b = next((b for b in bounds if b[0] <= p <= b[1]), bounds[-1]); wt.append((b[2], b[3]))
+            wt = align([(max(p - off, 0), q - off, w) for p, q, w in wb], toks)
             d = len(x) / SR
         seg[k] = dict(t=t, d=d, end=t + d, next=t + d + gap, words=[(t + a, t + b, w) for (a, b), w in zip(wt, toks)])
         parts.append((t, x)); t += d + gap
@@ -135,8 +140,8 @@ def text(im, s, xy, f, col=(255, 255, 255), a=1., anchor="mm", scale=1., shadow=
 def label(im, s, t0, t, y=270):
     a = ease((t - t0) / .3)
     if a > 0:
-        cv2.rectangle(im, (64, y - 17), (69, y + 17), tuple(float(c) for c in LAVA[::-1]), -1)
-        text(im, s, (86, y), ("label", 38), (235, 235, 235), a, "lm", blur=8, shadow=.9)
+        cv2.rectangle(im, (64, y - 20), (70, y + 20), tuple(float(c) for c in LAVA[::-1]), -1)
+        text(im, s, (86, y), ("label", 44), (240, 240, 240), a, "lm", blur=8, shadow=.9)
     return im
 
 # ---------------------------------------------------------------- assets
@@ -206,7 +211,7 @@ SEA0 = LOOP_I + 4                                  # opening continues exactly w
 def shot_open(t, fr):
     im = window(sea(SEA0 + fr), W / 2, H / 2 - 10, W / (1.0 + .010 * t))
     im = grade(im, 1.18, .9, .03, (.97, 1.0, 1.05))
-    a = ease((t - .10) / .22) * (1 - ease((t - 1.75) / .35))
+    a = ease((t + .14) / .2) * (1 - ease((t - 1.75) / .35))
     text(im, "1883", (W / 2, 660 - 14 * t), ("anton", 400), (255, 255, 255), a * .96, scale=1 + .02 * t, blur=30)
     return im
 def shot_none(t, u): return np.zeros((H, W, 3), np.float32)
@@ -273,10 +278,11 @@ def shot_dead(t, d, fr):
     text(im, "36,000", (W / 2, 640), ("anton", 330), a=a, blur=26); text(im, "MORE THAN", (W / 2, 420), ("label", 64), a=a, track=8)
     e = S("dead")["d"] + .55
     return im * (1 - ease((t - e) / .45))
+GLOBE = np.clip(536 - np.hypot(*np.mgrid[-540:540, -540:540].astype(np.float32)), 0, 3)[..., None] / 3   # keep the globe, drop the burnt-in clock and scale
 def shot_tonga(t, d):
-    fr = 6 + t * 15 * 1.25; i = min(int(fr), len(TON) - 2); q = fr - i if i < len(TON) - 2 else 0
+    fr = 4 + t / (d + .15) * (len(TON) - 8); i = min(int(fr), len(TON) - 2); q = fr - i if i < len(TON) - 2 else 0
     g = cv2.addWeighted(TON[i], 1 - q, TON[i + 1], q, 0)
-    im = window(g, 540, 540 + 60, 1080 / (1.0 + .30 * ease(t / d)), (0, 0, 0))
+    im = window(cv2.convertScaleAbs(g * GLOBE), 540, 540 + 10, 1080 / (.93 + .20 * ease(t / d)), (0, 0, 0))
     im = grade(im, 1.25, .75, -.02, (1.0, .98, .95)) * ease(t / .25 + .1)
     label(im, "SATELLITE VIEW: TONGA ERUPTION, 2022. NASA", 0, t)
     return im
@@ -423,7 +429,7 @@ if __name__ == "__main__":
         cover(); raise SystemExit
     soundtrack(); cover()
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(O / "mix.wav"),
-        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "12M", "-bufsize", "20M", "-pix_fmt", "yuv420p",
+        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", "5000k", "-bufsize", "10M", "-pix_fmt", "yuv420p",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{N / FPS:.4f}", str(O / "krakatoa.mp4")], stdin=subprocess.PIPE)
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(4) as ex:
